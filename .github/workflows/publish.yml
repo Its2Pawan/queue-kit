@@ -1,0 +1,28 @@
+name: Publish
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publish-github-packages:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: "@its2pawan"
+      - run: npm test
+      - name: Set publishConfig for GitHub Packages (CI only)
+        run: |
+          node -e "const fs=require('node:fs');const p=JSON.parse(fs.readFileSync('package.json','utf8'));if(!p.name.startsWith('@'))p.name='@its2pawan/'+p.name;p.publishConfig={access:'public',registry:'https://npm.pkg.github.com/'};fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');"
+      - run: npm publish --access public --registry https://npm.pkg.github.com/
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
