@@ -22,8 +22,35 @@ a dead-letter list, and graceful shutdown. Ships ESM + CJS + TypeScript types.
 
 ## Install
 
+Direct from GitHub (works right now, no registry publish needed):
+
+```bash
+npm install github:Its2Pawan/queue-kit
+```
+
+Pin a tag or commit for reproducible installs, e.g.
+`npm install github:Its2Pawan/queue-kit#v0.1.0`.
+
+From npm (after the first tagged release is published — see
+[`docs/PUBLISHING.md`](./docs/PUBLISHING.md)):
+
 ```bash
 npm install @its2pawan/queue-kit
+```
+
+From GitHub Packages (same name, `@its2pawan/queue-kit`): add an `.npmrc`
+next to your `package.json` — GitHub Packages requires authentication even
+for public packages, so use a GitHub personal access token with the
+`read:packages` scope, supplied via an environment variable (never commit
+the token):
+
+```ini
+@its2pawan:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+```bash
+NODE_AUTH_TOKEN=<your-github-token> npm install @its2pawan/queue-kit
 ```
 
 No dependencies. Node.js >= 18.
